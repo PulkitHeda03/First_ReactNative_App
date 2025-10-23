@@ -1,45 +1,38 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import React from "react";
+import { View, Text, StyleSheet, useColorScheme } from 'react-native'
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+
+  const style = StyleSheet.create({
+    container: {
+      flex: 1,
+      flexDirection: 'row',
+      padding: 10,
+      justifyContent: 'space-between',
+      alignItems: 'flex-start',
+      backgroundColor: '#285625ff'
+    }
+  })
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+    <View style={style.container}>
 
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
+      <Text style={{
+        fontWeight: 600,
+        fontSize: 20,
+        borderBottomWidth: 2,
+      }}>Hello World!</Text>
+
+      <Text style={{
+        fontWeight: 600,
+        fontSize: 20,
+        color: '#9fa614ff'
+      }}>Hello World!</Text>
+
     </View>
-  );
-}
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
+  )
+}
 
 export default App;
